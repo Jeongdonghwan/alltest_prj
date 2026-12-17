@@ -3,7 +3,7 @@ import glob, json, os, re, sys
 sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sites')
-TAGS = {'drain', 'toilet', 'sink', 'leak', 'pipe', 'tool', 'top', 'curtain', 'blind', 'window'}
+TAGS = {'drain', 'toilet', 'sink', 'leak', 'pipe', 'tool', 'top', 'curtain', 'blind', 'window', 'clean', 'floor', 'bath', 'kitchen'}
 BAN = re.compile(r'하신가요|지금 바로|믿을 수 있는|24시|당일|무료 ?점검|보증|후기|만족도|[0-9][0-9,]*\s?(원|만원|분 ?(안|내|이내)|년 ?(경력|차|간))|이 글에서는|아래에서 살펴|안내드립니다|[\U0001F300-\U0001FAFF☀-➿]')
 META_BAN = re.compile(r'블로그|안내|정리|가이드')
 

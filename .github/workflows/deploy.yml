@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        key: [a, b, c, d, e, f, g, h, i, j, k]
+        key: [a, b, c, d, e, f, g, h, i, j, k, l, m]
     concurrency:
       group: deploy-${{ matrix.key }}
       cancel-in-progress: true
