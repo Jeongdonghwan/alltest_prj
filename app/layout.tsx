@@ -1,0 +1,37 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+import { Header, Footer, StickyBar, JsonLd } from '../components/Common';
+import Motion from '../components/Motion';
+import { businessJsonLd, webSiteJsonLd } from '../lib/jsonld';
+import { SITE_URL, SITE_NAME, NAVER_VERIFY, GOOGLE_VERIFY, S } from '../lib/site';
+
+const T = S.tone || {};
+const tone = { '--ink': T.ink, '--ink-2': T.ink2, '--yellow': T.a1, '--orange': T.a2 } as React.CSSProperties;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s` },
+  robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  verification: { google: GOOGLE_VERIFY || undefined, other: NAVER_VERIFY ? { 'naver-site-verification': NAVER_VERIFY } : undefined },
+};
+
+export const viewport: Viewport = { themeColor: T.ink || '#0c121b', width: 'device-width', initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ko" style={tone}>
+      <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+      </head>
+      <body>
+        <JsonLd data={[businessJsonLd(), webSiteJsonLd()]} />
+        <Header />
+        {children}
+        <Footer />
+        <StickyBar />
+        <Motion />
+        <script dangerouslySetInnerHTML={{ __html: "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',k=h.indexOf('tel:')===0?'tel':/place\.naver/.test(h)?'place':/blog\.naver/.test(h)?'blog':'';if(k&&navigator.sendBeacon)navigator.sendBeacon('/_t?e='+k+'&p='+encodeURIComponent(location.pathname))},true)" }} />
+      </body>
+    </html>
+  );
+}

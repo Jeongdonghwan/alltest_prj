@@ -1,0 +1,48 @@
+# 빌드·배포를 GitHub 가 한다 (PC 에서 전체 빌드하지 않음). main 푸시마다 + 매일 06:00 KST(나눠 열기·예약 글 공개).
+# 사이트 다섯 개(sites/a~e.json)를 따로 빌드해 scripts/deploy.sh 가 out/ 을 deploy-<key> 브랜치에 올린다 → 서버 cron 이 매시 받아간다.
+# url 이 아직 정해지지 않은(.invalid) 사이트는 건너뛴다. og 이미지는 여기서 만든다(Noto CJK).
+name: deploy
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 21 * * *'   # 06:00 KST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [a, b, c, d, e, f, g, h, i, j, k]
+    concurrency:
+      group: deploy-${{ matrix.key }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - id: site
+        run: |
+          if [ -f sites/${{ matrix.key }}.json ] && ! grep -q '"url": *"[^"]*\.invalid' sites/${{ matrix.key }}.json; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.site.outputs.go
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+        if: steps.site.outputs.go
+      - run: sudo apt-get install -y -q fonts-noto-cjk python3-pil
+        if: steps.site.outputs.go
+      - uses: actions/cache@v4
+        if: steps.site.outputs.go
+        with:
+          path: .og
+          key: og-${{ matrix.key }}-${{ github.run_id }}
+          restore-keys: og-${{ matrix.key }}-
+      - name: build + push deploy-${{ matrix.key }}
+        if: steps.site.outputs.go
+        run: |
+          git config user.name deploy-bot
+          git config user.email deploy-bot@users.noreply.github.com
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          bash scripts/deploy.sh ${{ matrix.key }}

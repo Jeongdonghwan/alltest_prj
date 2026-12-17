@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env
+.env.*
+.batch_id
+__pycache__/
+tsconfig.tsbuildinfo
+.lastmod.json
+.deploy.git/
+public/og/
+build.log
+.og/
+dist/
