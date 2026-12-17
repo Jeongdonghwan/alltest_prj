@@ -193,5 +193,68 @@
   "changes": "크기를 줄임",
   "og": false,
   "group": "curtain"
+ },
+ {
+  "id": "n01",
+  "file": "n01.webp",
+  "alt": "타일 바닥에 놓인 바퀴 달린 철제 걸레 짜개 통과 대걸레",
+  "tags": [
+   "clean",
+   "floor",
+   "bath",
+   "tool",
+   "top"
+  ],
+  "w": 1200,
+  "h": 900,
+  "title": "Metal mop bucket.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Metal_mop_bucket.jpg",
+  "author": "Pancho507",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "changes": "크기를 줄이고 잘라 냄",
+  "og": true,
+  "group": "clean"
+ },
+ {
+  "id": "n02",
+  "file": "n02.webp",
+  "alt": "물기 짜는 틀이 달린 하늘색 걸레 양동이",
+  "tags": [
+   "tool",
+   "floor",
+   "kitchen",
+   "top"
+  ],
+  "w": 1200,
+  "h": 900,
+  "title": "Blue mop bucket with floral wringer 1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Blue_mop_bucket_with_floral_wringer_1.jpg",
+  "author": "DracoEssentialis",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "changes": "크기를 줄이고 잘라 냄",
+  "og": false,
+  "group": "clean"
+ },
+ {
+  "id": "n03",
+  "file": "n03.webp",
+  "alt": "파란색 극세사 청소용 걸레의 결",
+  "tags": [
+   "clean",
+   "window",
+   "kitchen"
+  ],
+  "w": 1200,
+  "h": 900,
+  "title": "Texture of blue cleaning cloth.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Texture_of_blue_cleaning_cloth.JPG",
+  "author": "Philippe Alès",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "changes": "크기를 줄이고 잘라 냄",
+  "og": false,
+  "group": "clean"
  }
 ]
