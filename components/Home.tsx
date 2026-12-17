@@ -90,7 +90,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="prep">
+      <section className="prep" id="prep">
         <div className="wrap prep-in">
           <div data-reveal>
             <h2>{H.prepTitle}</h2>

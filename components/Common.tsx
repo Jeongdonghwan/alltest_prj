@@ -57,7 +57,9 @@ export const LogoMark = () => (
   </svg>
 );
 
-const NAV = [['/service/', '작업 안내'], ['/area/', '작업 지역'], ['/qna/', 'Q&A'], ['/about/', '소개']] as const;
+// 상단 메뉴는 사이트마다 다르다 — sites/<key>.json nav (TEST13.md)
+type Nav = { t: string; h: string; sub?: [string, string][] };
+const NAV: Nav[] = S.nav;
 
 export const Header = () => (
   <header className="site-header">
@@ -67,11 +69,11 @@ export const Header = () => (
         <span className="logo-text"><b>{BRAND}</b><small>{S.tagline}</small></span>
       </Link>
       <nav className="nav" aria-label="주 메뉴">
-        {NAV.map(([h, t]) => h !== '/service/' ? <Link key={h} href={h} className="hide-m" prefetch={false}>{t}</Link> : (
-          <div key={h} className="nav-dd hide-m">
-            <Link href={h} prefetch={false}>{t}</Link>
+        {NAV.map((n) => !n.sub ? <Link key={n.h} href={n.h} className="hide-m" prefetch={false}>{n.t}</Link> : (
+          <div key={n.h} className="nav-dd hide-m">
+            <Link href={n.h} prefetch={false}>{n.t}</Link>
             <div className="nav-sub">
-              {SVC_ORDER.map((k) => <Link key={k} href={`/service/${k}/`} prefetch={false}>{SVC[k].name}</Link>)}
+              {n.sub.map(([t, h]) => <Link key={h} href={h} prefetch={false}>{t}</Link>)}
             </div>
           </div>
         ))}
@@ -79,7 +81,7 @@ export const Header = () => (
       </nav>
     </div>
     <nav className="wrap nav-m" aria-label="모바일 메뉴">
-      {NAV.map(([h, t]) => <Link key={h} href={h} prefetch={false}>{t}</Link>)}
+      {NAV.map((n) => <Link key={n.h} href={n.h} prefetch={false}>{n.t}</Link>)}
     </nav>
   </header>
 );
