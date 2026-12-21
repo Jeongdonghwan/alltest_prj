@@ -7,6 +7,7 @@ export interface Page {
   n: number; no: number; kw: string; slug: string; label: string; place: string; city: string;
   word: string; service: string; mod: string; unit: string; prio: number; wave: number; parent: string; sido: string;
   mode?: string;   // 'compose' = 조합기 글(lib/combo.ts). 없으면 새로 쓴 글(content/<SITE>/pages)
+  kind?: string;   // 'q' = 질문형, 'k' = 일반형 (TEST13.md — 따로 재려고 남기는 표시)
   homeLink?: boolean;   // 홈 아래 링크 묶음에 거는 쪽(색인 시험) — 설정 homeLinks 개까지
 }
 

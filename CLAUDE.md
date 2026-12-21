@@ -1,6 +1,6 @@
-# pipe5 — 배관·하수구·누수 사이트 열세 개(배관 7·커튼 4·청소 2)를 한 코드로 (시험용, 업체 미정)
+# pipe5 — 배관·하수구·누수 사이트 열여섯 개(배관 9·커튼 5·청소 2)를 한 코드로 (시험용, 업체 미정)
 
-Next.js 14 정적 빌드. **사이트 하나 = `sites/<key>.json` 한 파일**(a~m, 필드 설명 `sites/SCHEMA.md`). 코드에는 업종 문구를 적지 않는다.
+Next.js 14 정적 빌드. **사이트 하나 = `sites/<key>.json` 한 파일**(a~p, 필드 설명 `sites/SCHEMA.md`). 코드에는 업종 문구를 적지 않는다.
 
 ## 조건
 - 업체가 아직 없다. 상호는 임시, **전화번호 없음**(`phone: ""` 이면 전화 버튼·번호가 어디에도 안 나온다. 넣으면 전부 되살아난다).
@@ -24,7 +24,7 @@ rm -rf out/_none out/area/_none out/blog/_none out/qna/_none && python -I script
 python -I C:/Users/jdhwa/.claude/skills/site-launch/scripts/check_all.py .
 bash scripts/deploy.sh a                     # deploy-a 브랜치로 (url 이 .invalid 면 멈춘다)
 ```
-GitHub Actions(`.github/workflows/deploy.yml`)가 a~e 를 따로 빌드한다. `scripts/postbuild.py`·`rss_posts.py`·`scripts/drip/` 는 다른 사이트와 같은 공용본이라 고치지 않았다(`.ops.json` 의 전체 쪽 수·일정은 `data/` 가 없어 비어 나온다).
+GitHub Actions(`.github/workflows/deploy.yml`)가 a~p 를 따로 빌드한다. `scripts/postbuild.py`·`rss_posts.py`·`scripts/drip/` 는 다른 사이트와 같은 공용본이라 고치지 않았다(`.ops.json` 의 전체 쪽 수·일정은 `data/` 가 없어 비어 나온다).
 
 ## 시험 규칙
-질문형 글 30%·사이트별 상단 메뉴는 이 열세 사이트 전용 규칙이다 — `TEST13.md` 를 먼저 읽는다. 다른 사이트·스킬에는 적용하지 않는다.
+질문형 글 30%·사이트별 상단 메뉴는 이 저장소 사이트(a~p) 전용 규칙이다 — `TEST13.md` 를 먼저 읽는다. 다른 사이트·스킬에는 적용하지 않는다.

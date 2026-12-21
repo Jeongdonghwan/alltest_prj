@@ -27,10 +27,17 @@ function describe(p: Page, sub: string): string {
   const skip = (x: string) => p.kw.includes(x) || p.word.includes(x) || x.includes(p.word);
   const rels = SVC[p.service].words.filter((x) => !skip(x));
   const tail = CONTACT.phone ? ` 전화 ${CONTACT.phone}` : '';
-  let best = `${p.kw} — ${sub}.${tail}`;
+  const dot = /[?]$/.test(sub) ? '' : '.';   // 질문형(kind q)은 수식어가 물음표로 끝난다
+  let best = `${p.kw} — ${sub}${dot}${tail}`;
   for (let k = 1; k <= Math.min(3, rels.length); k++) {
-    const d = `${p.kw} — ${rels.slice(0, k).join('·')} 작업. ${sub}.${tail}`;
+    const d = `${p.kw} — ${rels.slice(0, k).join('·')} 작업. ${sub}${dot}${tail}`;
     if (d.length <= 80 && d.length > best.length) best = d;
+  }
+  // 50자에 못 미치면(작업 묶음의 다른 검색어가 키워드와 겹쳐 빠진 쪽) 이 사이트의 다른 작업 종류를 덧붙인다
+  const others = Object.keys(SVC).filter((k) => k !== p.service).map((k) => SVC[k].short);
+  for (let k = others.length; k >= 1 && best.length < 50; k--) {
+    const d = `${best.slice(0, best.length - tail.length)} ${others.slice(0, k).join('·')}도 함께 봅니다.${tail}`;
+    if (d.length <= 80) best = d;
   }
   return best;
 }
