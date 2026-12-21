@@ -1,5 +1,5 @@
 // 공통 UI — 이모지 없이 선 아이콘, 각진 버튼. 사진은 public/img 의 작업 예시 사진(출처 CREDITS.json)만 쓴다. 문구는 sites/<SITE>.json.
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { BRAND, CONTACT, REGIONS, UPDATED, S, tel } from '../lib/site';
 import { SVC, SVC_ORDER } from '../lib/svc';
 import { Photo, PHOTOS } from '../lib/photos';

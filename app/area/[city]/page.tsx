@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { notFound } from 'next/navigation';
 import { SIDO, openCities, cityOf, cityPages, cityPath, cityEncodedPath, citySlug, pagePath, pageEncodedPath } from '../../../lib/data';
 import { breadcrumbJsonLd, itemListJsonLd } from '../../../lib/jsonld';

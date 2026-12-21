@@ -1,7 +1,7 @@
 // 메인 — 짙은 히어로(사진 오른쪽) · 다섯 가지(자리·종류) · 작업 종류 · 부르기 전에 확인할 것(강조 띠) · 작업 예시 사진 · 작업 지역 · 자주 묻는 질문 · 지역별 링크 묶음
 // 문구는 전부 sites/<SITE>.json. 가격·대수·출발지·도착 시간·후기·사례 없음. 사진은 자유 이용 사진(작업 예시).
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { OPEN_PAGES, HOME_LINKS, SIDO, cityPath, openCities, pagePath, pageEncodedPath } from '../lib/data';
 import { SVC, SVC_ORDER, KINDS, PREP } from '../lib/svc';
 import { getQnas, qnaPath } from '../lib/qna';

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { notFound } from 'next/navigation';
 import { OPEN_PAGES, getPage, pagePath, pageEncodedPath, cityPath, cityEncodedPath, related } from '../../lib/data';
 import { ray, SVC, SVC_ORDER } from '../../lib/compose';

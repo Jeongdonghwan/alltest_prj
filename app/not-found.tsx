@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { Actions, PhotoTop } from '../components/Common';
 import { pickPhoto } from '../lib/photos';
 

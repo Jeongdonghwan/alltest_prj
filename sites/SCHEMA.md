@@ -52,3 +52,4 @@
 | `pages.about` | `{title(상호 포함), desc, lead, workP, noteP}` — 회사 소개가 아니라 "이 사이트가 다루는 작업과 지역" | |
 | `qna` | `[{slug(공백 없이 `-`), q, title, description(45~80), service(svc 키), date, answer(첫 문장 = 직접 답), sections:[{h, blocks:[문단…]}]}]` | 6~10개, 섹션 3개 |
 | `nav` | 상단 메뉴 `[{t, h, sub?: [[글자, 주소]]}]` — 사이트 주제 낱말·질문형 이름, 있는 페이지만 (TEST13.md) | |
+| `slim` | true 면 링크를 일반 `<a>` 로 만들고 배포에서 쪽별 `index.txt` 를 뺀다(서버 용량 시험, p 만) | |

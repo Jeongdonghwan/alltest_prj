@@ -14,6 +14,8 @@ $PY -I scripts/make_og.py   # og 이미지(.og/<key> → public/og): 열린 묶�
 rm -rf out
 SITE_URL=$URL npx next build
 rm -rf out/_none out/_none.txt out/area/_none out/area/_none.txt out/blog/_none out/blog/_none.txt out/qna/_none out/qna/_none.txt  # 목록이 비었을 때 빌드용 자리표시
+# slim 사이트: 쪽마다 생기는 index.txt(본문 사본, 링크를 일반 <a> 로 바꿔 쓰이지 않음 — next.config.js)를 뺀다. robots.txt·llms.txt 등은 이름이 달라 남는다
+$PY -I -c "import json,sys;sys.exit(0 if json.load(open(f'sites/{sys.argv[1]}.json',encoding='utf-8')).get('slim') else 1)" "$KEY" && find out -name index.txt -type f -delete
 grep -q "$URL" out/sitemap.xml || { echo "sitemap에 도메인이 없음"; exit 1; }
 $PY -I scripts/postbuild.py out   # sitemap 나누기·llms.txt
 $PY -I scripts/rss_posts.py out   # RSS = 블로그 글 최신 50편·본문 전체 (네이버 RSS 가이드, 2026-12-03)

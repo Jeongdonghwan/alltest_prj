@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { getPosts, postPath, postEncodedPath } from '../../lib/blog';
 import { OPEN_PAGES, pagePath, pageEncodedPath } from '../../lib/data';
 import { breadcrumbJsonLd, itemListJsonLd } from '../../lib/jsonld';

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { OPEN_PAGES, SIDO, openCities, cityPath, cityEncodedPath } from '../../lib/data';
 import { SVC, SVC_ORDER } from '../../lib/svc';
 import { breadcrumbJsonLd, itemListJsonLd } from '../../lib/jsonld';

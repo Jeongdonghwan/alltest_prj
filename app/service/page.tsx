@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { SVC, SVC_ORDER, KINDS } from '../../lib/svc';
 import { breadcrumbJsonLd, itemListJsonLd } from '../../lib/jsonld';
 import { BRAND, S, brandTitle, shareMeta, withTel } from '../../lib/site';

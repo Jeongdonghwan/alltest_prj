@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { getQnas, qnaPath, qnaEncodedPath } from '../../lib/qna';
 import { SVC, SVC_ORDER } from '../../lib/svc';
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from '../../lib/jsonld';

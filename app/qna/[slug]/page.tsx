@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/lib/link';
 import { isLive } from '../../../lib/links';
 import { notFound } from 'next/navigation';
 import { getQnas, getQna, qnaPath, qnaEncodedPath, qnaOgKey } from '../../../lib/qna';
