@@ -3,6 +3,7 @@ import { SITE_URL, UPDATED } from '../lib/site';
 import { getPosts, postEncodedPath } from '../lib/blog';
 import { getQnas, qnaEncodedPath } from '../lib/qna';
 import { SVC_ORDER } from '../lib/svc';
+import { LEGACY } from '../lib/legacy';
 import { OPEN_PAGES, openCities, cityEncodedPath, pageEncodedPath } from '../lib/data';
 
 // lastmod = 본문 개정일(lib/site.ts UPDATED) — 빌드 시각을 쓰지 않는다. 글·Q&A 는 발행일.
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/service/`, lastModified: MOD, changeFrequency: 'monthly', priority: 0.8 },
     ...SVC_ORDER.map((k) => ({ url: `${SITE_URL}/service/${encodeURIComponent(k)}/`, lastModified: MOD, changeFrequency: 'weekly' as const, priority: 0.8 })),
     { url: `${SITE_URL}/qna/`, lastModified: later(qnas[0]?.date), changeFrequency: 'daily', priority: 0.8 },
+    ...LEGACY.map((x) => ({ url: `${SITE_URL}${x.path}`, lastModified: new Date(x.date), changeFrequency: 'monthly' as const, priority: 0.7 })),   // 옛 주소 그대로 살린 쪽
     ...qnas.map((x) => ({ url: `${SITE_URL}${qnaEncodedPath(x)}`, lastModified: new Date(x.date), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...posts.map((p) => ({ url: `${SITE_URL}${postEncodedPath(p)}`, lastModified: new Date(p.publishedAt), changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...openCities().map((c) => ({ url: `${SITE_URL}${cityEncodedPath(c)}`, lastModified: MOD, changeFrequency: 'weekly' as const, priority: 0.8 })),

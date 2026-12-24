@@ -110,6 +110,8 @@ def main():
            [(f'blog-{s}', t, P['blog']['h1']) for s, t in blog_posts()] + \
            [(f"qna-{x['slug']}", x['q'], '자주 묻는 질문') for x in S.get('qna', []) if x['date'] <= today] + \
            [(f'qna-{s}', t, '자주 묻는 질문') for s, t in blog_posts('qna', 'q')]
+    lf = ROOT / 'sites' / f'{SITE}.legacy.json'   # 옛 주소 그대로 살린 쪽(lib/legacy.ts)
+    jobs += [(x['og'], x['h1'], sub) for x in (json.loads(lf.read_text(encoding='utf-8')) if lf.exists() else [])]
     keep = {j[0] for j in jobs}
     for f in OUT.glob('*.jpg'):   # 닫힌 쪽·지워진 쪽 이미지는 남기지 않는다
         if f.stem not in keep: f.unlink()
