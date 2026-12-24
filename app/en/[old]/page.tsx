@@ -4,7 +4,9 @@ import { isLive } from '../../../lib/links';
 import { notFound } from 'next/navigation';
 import { LEGACY, legacyFile } from '../../../lib/legacy';
 import { SVC } from '../../../lib/svc';
-import { breadcrumbJsonLd, faqJsonLd } from '../../../lib/jsonld';
+import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from '../../../lib/jsonld';
+import { getPage, pagePath, pageEncodedPath, cityPath, Page } from '../../../lib/data';
+import { ray } from '../../../lib/compose';
 import { Actions, IconArrow, JsonLd, PhotoTop } from '../../../components/Common';
 import { pickPhoto } from '../../../lib/photos';
 import { BRAND, brandTitle, SITE_URL, S, shareMeta } from '../../../lib/site';
@@ -37,12 +39,14 @@ export default function LegacyPage({ params }: { params: { old: string } }) {
   if (!x) notFound();
   const svc = SVC[x.service];
   const others = LEGACY.filter((y) => y.path !== x.path);
+  const items = (x.list || []).map((s) => getPage(s)).filter((p): p is Page => !!p);   // 열린 쪽만
   const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   return (
     <main>
       <JsonLd data={[
         breadcrumbJsonLd([{ name: '홈', path: '/' }, { name: S.pages.service.h1, path: '/service/' }, { name: x.crumb, path: x.path }]),
         faqJsonLd([{ q: x.h1, a: plain(x.answer) }]),
+        ...(items.length ? [itemListJsonLd(items.map((p) => ({ name: p.kw, path: pageEncodedPath(p) })))] : []),
         { '@context': 'https://schema.org', '@type': 'WebPage', name: x.title, url: `${SITE_URL}${x.path}`, datePublished: x.date, inLanguage: 'ko', publisher: { '@id': `${SITE_URL}/#business` } },
       ]} />
       <PhotoTop photo={pickPhoto(x.og, svc?.photoTag)} className="page-hero">
@@ -53,6 +57,16 @@ export default function LegacyPage({ params }: { params: { old: string } }) {
       <div className="wrap content">
         <article className="prose post">
           <p className="qna-answer first"><Inline text={x.answer} /></p>
+          {items.length > 0 && (
+            <section>
+              <h2>{x.listTitle || '지역별 글'}</h2>
+              <ul>
+                {items.map((p) => { const r = ray(p); return (
+                  <li key={p.slug}><Link href={pagePath(p)} prefetch={false}>{p.kw} {r.h1sub}</Link> — {r.lead.split(/(?<=[.?!])\s+/)[0]} <Link href={cityPath(p.city)} prefetch={false}>{p.city} 지역 글 모음</Link></li>
+                ); })}
+              </ul>
+            </section>
+          )}
           {x.sections.map((s) => (
             <section key={s.h} data-reveal>
               <h2>{s.h}</h2>
